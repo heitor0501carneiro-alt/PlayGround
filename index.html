@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#071014" />
+  <title>ELEMENTAL // Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="world" aria-label="Arena 3D"></canvas>
+    <div class="noise"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Elemental Arena"><span class="brand-mark">E</span><span>ELEMENTAL<span class="brand-slash">//</span><small>ARENA PROTOCOL</small></span></a>
+      <div class="top-status"><span class="live-dot"></span><span id="online-count">ARENA ONLINE</span><i></i><span id="room-label">SALA PÚBLICA</span></div>
+      <button class="sound-button" id="sound-toggle" aria-label="Alternar som">◖))</button>
+    </header>
+
+    <main id="lobby" class="screen">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>01</span> ESCOLHA SEU ELEMENTO</p>
+        <h1>DOMINE<br>OS <em>ELEMENTOS.</em></h1>
+        <p class="hero-description">Cinco forças. Vinte armas. Uma arena.<br>Encontre seu estilo e entre na disputa.</p>
+        <div class="hero-foot"><span class="crosshair-mini">✳</span> <span>SELECIONE SEU AGENTE PARA CONTINUAR</span></div>
+      </div>
+      <section class="selection-panel" aria-label="Seleção de personagem">
+        <div class="panel-heading"><div><span class="eyebrow">AGENTES DISPONÍVEIS</span><h2>ESCOLHA SEU <em>GUARDIÃO</em></h2></div><span id="agent-index">01 / 05</span></div>
+        <div id="agent-list" class="agent-list"></div>
+        <div class="agent-detail"><span id="agent-symbol" class="agent-symbol">✷</span><div><h3 id="agent-name">IGNIS</h3><p id="agent-tagline">A chama abre caminho.</p></div><div class="power-stat"><span>HABILIDADE</span><strong id="agent-power">ERUPÇÃO</strong></div></div>
+        <div class="agent-description" id="agent-description">Uma investida flamejante que deixa um rastro de brasas e afasta seus rivais.</div>
+      </section>
+      <div class="lobby-bottom">
+        <div class="map-picker"><span class="eyebrow">MAPA</span><button id="map-prev" aria-label="Mapa anterior">‹</button><div><strong id="map-name">CIDADE DE NEON</strong><small id="map-index">01 — 03</small></div><button id="map-next" aria-label="Próximo mapa">›</button></div>
+        <div class="room-picker"><span class="eyebrow">MULTIJOGADOR</span><label for="room-code">SALA</label><input id="room-code" maxlength="12" value="ARENA-7" autocomplete="off"><span class="room-hint">MESMO CÓDIGO = MESMA SALA</span></div>
+        <button id="play-button" class="play-button"><span>ENTRAR NA ARENA</span><b>↗</b></button>
+      </div>
+      <div class="lobby-tip"><span>WASD</span> MOVER <span>CLIQUE</span> ATIRAR <span>Q</span> PODER</div>
+    </main>
+
+    <section id="game-hud" class="game-hud hidden" aria-label="Interface de jogo">
+      <div class="match-info"><span class="live-dot"></span><div><b>PARTIDA EM ANDAMENTO</b><small id="match-map">CIDADE DE NEON</small></div></div>
+      <div class="scoreboard"><span>ELIMINAÇÕES</span><b id="kills">00</b><i></i><span>ALVOS</span><b id="target-count">04</b></div>
+      <button id="leave-button" class="leave-button">SAIR DA PARTIDA <span>ESC</span></button>
+      <div class="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+      <div class="hit-marker" id="hit-marker">✕</div>
+      <div class="bottom-left"><div class="health-row"><span>INTEGRIDADE</span><b id="health-value">100</b></div><div class="health-track"><i id="health-bar"></i></div><div class="power-row"><span id="power-icon">✷</span><div><small>PODER ELEMENTAL <kbd>Q</kbd></small><b id="power-name">ERUPÇÃO</b></div><div class="power-meter"><i id="power-meter"></i></div></div></div>
+      <div class="weapon-card"><div class="weapon-label"><span id="weapon-type">RIFLE DE ASSALTO</span><span id="weapon-index">01 / 20</span></div><div class="weapon-name-row"><h2 id="weapon-name">VETOR-9</h2><span class="weapon-icon">⌁</span></div><div class="ammo-row"><strong id="ammo-current">30</strong><span>/</span><span id="ammo-reserve">120</span><small>AMMO</small></div><div class="weapon-switch"><kbd>1–0</kbd> TROCAR ARMA <span>SCROLL</span></div></div>
+      <div class="kill-feed" id="kill-feed"></div>
+      <div class="minimap-frame"><span class="minimap-title">RADAR <i>●</i></span><div class="minimap" id="minimap"><span class="map-player"></span></div><span class="minimap-compass">N</span></div>
+      <div class="game-controls"><kbd>W A S D</kbd> MOVER <kbd>SHIFT</kbd> CORRER <kbd>ESPAÇO</kbd> PULAR <kbd>R</kbd> RECARREGAR</div>
+      <div class="toast" id="toast"></div>
+    </section>
+
+    <section id="pause-overlay" class="modal hidden"><div class="modal-card"><span class="eyebrow">PAUSA TÁTICA</span><h2>RESPIRA.<br><em>RECARREGA.</em></h2><p>A arena espera por você.</p><button id="resume-button" class="play-button"><span>VOLTAR AO COMBATE</span><b>↗</b></button><button id="pause-leave" class="text-button">SAIR PARA O MENU</button></div></section>
+    <section id="result-overlay" class="modal hidden"><div class="modal-card"><span class="eyebrow">FIM DE RODADA</span><h2>BOA <em>PARTIDA.</em></h2><p id="result-copy">Você fez a diferença na arena.</p><button id="again-button" class="play-button"><span>JOGAR NOVAMENTE</span><b>↗</b></button><button id="result-menu" class="text-button">VOLTAR À SELEÇÃO</button></div></section>
+    <div id="mobile-controls" class="mobile-controls hidden"><div class="mobile-pad"><button data-move="forward">▲</button><div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div></div><div><button id="mobile-power">PODER</button><button id="mobile-fire">ATIRAR</button></div></div>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
